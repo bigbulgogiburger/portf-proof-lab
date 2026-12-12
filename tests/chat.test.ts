@@ -126,3 +126,21 @@ test("strips Markdown emphasis the chat panel cannot render", () => {
   );
   assert.equal(toPlainText("2 * 3 = 6"), "2 * 3 = 6");
 });
+test("replaces Markdown links with their link text", () => {
+  assert.equal(
+    toPlainText("자세한 내용은 [jira-harness](https://github.com/x/jira-harness)를 보세요."),
+    "자세한 내용은 jira-harness를 보세요.",
+  );
+  assert.equal(
+    toPlainText("[결제](/projects/payments)와 [회원](/projects/membership) 연동"),
+    "결제와 회원 연동",
+  );
+  assert.equal(
+    toPlainText("**[강조 링크](https://example.com)**"),
+    "강조 링크",
+  );
+});
+test("leaves brackets that are not links alone", () => {
+  const text = "배열 [0] (첫 번째)와 [메모]";
+  toPlainText(text);
+});
