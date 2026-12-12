@@ -126,3 +126,19 @@ test("strips Markdown emphasis the chat panel cannot render", () => {
   );
   assert.equal(toPlainText("2 * 3 = 6"), "2 * 3 = 6");
 });
+test("strips list markers at the start of lines", () => {
+  assert.equal(
+    toPlainText("- 결제 연동\n* 회원 배치\n  - 하위 항목"),
+    "결제 연동\n회원 배치\n하위 항목",
+  );
+  assert.equal(
+    toPlainText("1. 요구사항 협의\n2. 설계\n10. 배포"),
+    "요구사항 협의\n설계\n배포",
+  );
+  assert.equal(toPlainText("- **jira-harness** 공개"), "jira-harness 공개");
+});
+test("keeps dashes, asterisks and numbers that are not list markers", () => {
+  assert.equal(toPlainText("2 * 3 = 6"), "2 * 3 = 6");
+  assert.equal(toPlainText("-3도에서 동작"), "-3도에서 동작");
+  assert.equal(toPlainText("2026. 9월 운영 도입"), "2026. 9월 운영 도입");
+});
