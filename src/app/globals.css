@@ -1337,6 +1337,13 @@ i {
   min-width: 33px;
   min-height: 33px;
 }
+.chat-count {
+  margin: 4px 17px 0;
+  font-size: 10px;
+  color: #a0ad92;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 .chat-disclosure {
   font-size: 8px;
   color: #a0ad92;

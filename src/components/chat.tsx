@@ -10,6 +10,7 @@ const questions = [
   "가장 인상적인 프로젝트는?",
 ];
 const OPEN_EVENT = "portfolio-chat:open";
+const MAX_INPUT = 800;
 // Home section entry point: opens the single floating chat with a question.
 export function ChatPrompts() {
   return (
@@ -234,9 +235,10 @@ export function Chat() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="경력이나 프로젝트를 질문해 주세요"
-          maxLength={800}
+          maxLength={MAX_INPUT}
           disabled={busy}
           autoComplete="off"
+          aria-describedby="chat-floating-count"
         />
         <button
           disabled={busy || !input.trim()}
@@ -246,6 +248,9 @@ export function Chat() {
           <Send size={17} />
         </button>
       </form>
+      <p id="chat-floating-count" className="chat-count" aria-live="polite">
+        {MAX_INPUT - input.length}자 남음
+      </p>
       <p className="chat-disclosure">
         AI 답변은 오류가 있을 수 있습니다.{" "}
         <a href="/privacy" target="_blank" rel="noreferrer">
