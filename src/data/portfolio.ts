@@ -18,7 +18,7 @@ export const projects: Project[] = [
     summary: "고객사와 업무 용어·권한·정산 규칙을 협의하고, 접수부터 정산까지의 DB·API·화면을 개발하고 있습니다.",
     role: "요구사항 협의 · 도메인·DB 설계 · 백엔드·화면·QA·배포 1인 담당",
     period: "DB Inc. 재직 중", status: "개발·검증 중",
-    tags: ["Java 21", "Spring Boot 3.3", "JPA · QueryDSL", "MySQL", "Vue 3"], accent: "cyan",
+    tags: ["Java 21", "Spring Boot 3.4", "JPA · QueryDSL", "MySQL", "Vue 3"], accent: "cyan",
     metric: "A/S 업무 모델·권한·정산 기준 설계", metricLabel: "고객사와 설계 기준을 맞추며 개발",
     challenge: "화면 와이어프레임을 실제 A/S 업무 시스템으로 옮겨야 했습니다. 같은 ‘고객’이라는 표현에도 시스템을 쓰는 조직, 수리를 맡기는 사람, B2B 거래 주체가 섞여 있어 데이터 모델과 조회·수정 권한부터 구분했습니다.",
     decisions: [
