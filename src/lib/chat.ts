@@ -39,6 +39,7 @@ ${publicKnowledge}`;
 // The chat panel renders plain text, so drop Markdown the model may still emit.
 export function toPlainText(text: string): string {
   return text
+    .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/__(.+?)__/g, "$1")
     .replace(/`([^`\n]+)`/g, "$1")
