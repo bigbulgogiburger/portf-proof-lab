@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, priority: 1 },
     ...projects.map((p) => ({
       url: `${base}/projects/${p.id}`,
-      priority: 0.8,
+      priority: 0.5,
     })),
   ];
 }
