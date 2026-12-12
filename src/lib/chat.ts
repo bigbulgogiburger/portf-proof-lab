@@ -43,6 +43,7 @@ export function toPlainText(text: string): string {
     .replace(/__(.+?)__/g, "$1")
     .replace(/`([^`\n]+)`/g, "$1")
     .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^[ \t]*(?:[-*]|\d{1,3}\.)[ \t]+/gm, "")
     .trim();
 }
 export const answerSchema = {
